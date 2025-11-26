@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Tea - Оформление заказа</title>
+  <link href="https://fonts.googleapis.com/css?family=Alegreya&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Inknut+Antiqua&display=swap" rel="stylesheet">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Alegreya', serif;
+      font-size: 16px;
+      color: #392702;
+      background-color: #FFFEFD;
+      line-height: 1.6;
+    }
+
+    .checkout-page {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .header {
+      padding: 20px 0;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 30px;
+      border-bottom: 1px solid #F2EDE8;
+    }
+
+    .logo {
+      font-family: 'Inknut Antiqua', serif;
+      font-size: 36px;
+      color: #382701;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 40px;
+    }
+
+    .nav-link {
+      font-size: 18px;
+      color: #392702;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      color: #E2CF96;
+    }
+
+    .checkout-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 30px;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 40px;
+    }
+
+    .checkout-header {
+      margin-bottom: 40px;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    .checkout-title {
+      font-family: 'Inknut Antiqua', serif;
+      font-size: 36px;
+      color: #382701;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .checkout-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background-color: #E2CF96;
+    }
+
+    .checkout-form {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 40px;
+    }
+
+    .form-section {
+      margin-bottom: 30px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #493F2D;
+      font-weight: bold;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #E2CF96;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: 'Alegreya', serif;
+      background-color: #FFFEFD;
+      transition: border-color 0.3s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #493F2D;
+    }
+
+    /* Способ оплаты */
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      border: 1px solid #F2EDE8;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .payment-option:hover {
+      border-color: #E2CF96;
+      background-color: rgba(226, 207, 150, 0.05);
+    }
+
+    .payment-radio {
+      margin-right: 15px;
+      transform: scale(1.2);
+    }
+
+    .payment-label {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .payment-name {
+      font-size: 16px;
+    }
+
+    .address-section {
+      margin-top: 15px;
+    }
+
+    .address-options {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .address-option {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      border: 1px solid #F2EDE8;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .address-option:hover {
+      border-color: #E2CF96;
+      background-color: rgba(226, 207, 150, 0.05);
+    }
+
+    .address-option.selected {
+      border-color: #493F2D;
+      background-color: rgba(73, 63, 45, 0.05);
+    }
+
+    .address-radio {
+      margin-right: 15px;
+      transform: scale(1.2);
+    }
+
+    .address-label {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .address-text {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .address-type {
+      font-size: 14px;
+      color: #7A6E5B;
+    }
+
+    .add-address-btn {
+      background: none;
+      border: 1px dashed #E2CF96;
+      border-radius: 10px;
+      padding: 15px;
+      font-family: 'Alegreya', serif;
+      font-size: 16px;
+      color: #493F2D;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    .add-address-btn:hover {
+      background-color: rgba(226, 207, 150, 0.1);
+      border-color: #493F2D;
+    }
+
+    .new-address-form {
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid #E2CF96;
+      border-radius: 10px;
+      background-color: rgba(242, 237, 232, 0.3);
+      display: none;
+    }
+
+    .new-address-form.active {
+      display: block;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 15px;
+    }
+
+    .form-row .form-section {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .save-address-btn {
+      background-color: #493F2D;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-family: 'Alegreya', serif;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .save-address-btn:hover {
+      background-color: #382701;
+    }
+
+    .cancel-address-btn {
+      background-color: #F2EDE8;
+      color: #493F2D;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-family: 'Alegreya', serif;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .cancel-address-btn:hover {
+      background-color: #E2CF96;
+    }
+
+    .delivery-map {
+      margin-top: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .order-summary {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+      height: fit-content;
+      position: sticky;
+      top: 20px;
+    }
+
+    .order-summary-title {
+      font-family: 'Inknut Antiqua', serif;
+      font-size: 24px;
+      color: #382701;
+      margin-bottom: 25px;
+      text-align: center;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #F2EDE8;
+    }
+
+    .order-items {
+      margin-bottom: 20px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #F2EDE8;
+    }
+
+    .order-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .item-name {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .item-details {
+      font-size: 14px;
+      color: #7A6E5B;
+    }
+
+    .item-price {
+      font-weight: bold;
+      color: #493F2D;
+    }
+
+    .order-totals {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px solid #E2CF96;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .total-row.final {
+      font-size: 18px;
+      font-weight: bold;
+      color: #493F2D;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #F2EDE8;
+    }
+
+    .promo-section {
+      margin: 20px 0;
+      padding: 15px;
+      background: #F2EDE8;
+      border-radius: 10px;
+    }
+
+    .promo-input {
+      display: flex;
+      gap: 10px;
+    }
+
+    .promo-input input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #E2CF96;
+      border-radius: 5px;
+    }
+
+    .apply-promo {
+      background: #493F2D;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .order-container {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .order-button {
+      background-color: #493F2D;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-family: 'Alegreya', serif;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      width: 100%;
+    }
+
+    .order-button:hover {
+      background-color: #382701;
+    }
+
+    .order-confirmation {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #4CAF50;
+      color: white;
+      border-radius: 10px;
+      font-size: 18px;
+    }
+
+    .order-error {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f44336;
+      color: white;
+      border-radius: 10px;
+      font-size: 18px;
+    }
+
+    @media (max-width: 992px) {
+      .checkout-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .order-summary {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+      
+      .main-nav {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .checkout-form {
+        padding: 30px 20px;
+      }
+      
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .checkout-content {
+        padding: 20px 15px;
+      }
+      
+      .checkout-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="checkout-page">
+    <header class="header">
+      <h1 class="logo">Magic Tea</h1>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="catalogBlackTea.html" class="nav-link">Каталог</a>
+        <a href="Basket.html" class="nav-link">Корзина</a>
+        <a href="About.html" class="nav-link">О нас</a>
+      </nav>
+    </header>
+
+    <main class="checkout-content">
+      <div class="checkout-header">
+        <h2 class="checkout-title">Оформление заказа</h2>
+      </div>
+
+      <form class="checkout-form" id="orderForm">
+        <div class="form-row">
+          <div class="form-section">
+            <label for="full-name" class="form-label">ФИО *</label>
+            <input type="text" id="full-name" class="form-input" placeholder="Введите ваше полное имя" required>
+          </div>
+          
+          <div class="form-section">
+            <label for="email" class="form-label">Электронная почта *</label>
+            <input type="email" id="email" class="form-input" placeholder="example@mail.ru" required>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <label for="phone" class="form-label">Номер телефона *</label>
+          <input type="tel" id="phone" class="form-input" placeholder="+7 (XXX) XXX-XX-XX" required>
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">Способ оплаты *</label>
+          <div class="payment-methods">
+            <div class="payment-option">
+              <input type="radio" id="payment-sberbank" name="payment" value="Сбербанк" checked class="payment-radio">
+              <label for="payment-sberbank" class="payment-label">
+                <span class="payment-name">Сбербанк</span>
+              </label>
+            </div>
+            <div class="payment-option">
+              <input type="radio" id="payment-tbank" name="payment" value="Т-банк" class="payment-radio">
+              <label for="payment-tbank" class="payment-label">
+                <span class="payment-name">Т-банк</span>
+              </label>
+            </div>
+            <div class="payment-option">
+              <input type="radio" id="payment-cash" name="payment" value="Наличными при получении" class="payment-radio">
+              <label for="payment-cash" class="payment-label">
+                <span class="payment-name">Наличными при получении</span>
+              </label>
+            </div>
+            <div class="payment-option">
+              <input type="radio" id="payment-card" name="payment" value="Банковской картой онлайн" class="payment-radio">
+              <label for="payment-card" class="payment-label">
+                <span class="payment-name">Банковской картой онлайн</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">Адрес доставки *</label>
+          
+          <div class="address-section">
+            <div class="address-options">
+              <div class="address-option selected">
+                <input type="radio" id="address-home" name="address" value="ул. Ленина, д. 15, кв. 42 (Домашний адрес)" checked class="address-radio">
+                <label for="address-home" class="address-label">
+                  <span class="address-text">ул. Ленина, д. 15, кв. 42</span>
+                  <span class="address-type">Домашний адрес</span>
+                </label>
+              </div>
+              
+              <div class="address-option">
+                <input type="radio" id="address-work" name="address" value="пр. Мира, д. 28, офис 305 (Рабочий адрес)" class="address-radio">
+                <label for="address-work" class="address-label">
+                  <span class="address-text">пр. Мира, д. 28, офис 305</span>
+                  <span class="address-type">Рабочий адрес</span>
+                </label>
+              </div>
+            </div>
+            
+            <button type="button" class="add-address-btn" id="addAddressBtn">
+              <span>+</span> Добавить новый адрес
+            </button>
+            
+            <div class="new-address-form" id="newAddressForm">
+              <div class="form-row">
+                <div class="form-section">
+                  <label for="new-city" class="form-label">Город</label>
+                  <input type="text" id="new-city" class="form-input" placeholder="Москва">
+                </div>
+                
+                <div class="form-section">
+                  <label for="new-street" class="form-label">Улица</label>
+                  <input type="text" id="new-street" class="form-input" placeholder="ул. Ленина">
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-section">
+                  <label for="new-house" class="form-label">Дом</label>
+                  <input type="text" id="new-house" class="form-input" placeholder="15">
+                </div>
+                
+                <div class="form-section">
+                  <label for="new-apartment" class="form-label">Квартира/Офис</label>
+                  <input type="text" id="new-apartment" class="form-input" placeholder="42">
+                </div>
+              </div>
+              
+              <div class="form-section">
+                <label for="new-comment" class="form-label">Комментарий для курьера</label>
+                <input type="text" id="new-comment" class="form-input" placeholder="Код домофона, этаж и т.д.">
+              </div>
+              
+              <div class="form-actions">
+                <button type="button" class="save-address-btn" id="saveAddressBtn">Сохранить адрес</button>
+                <button type="button" class="cancel-address-btn" id="cancelAddressBtn">Отмена</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="delivery-map">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.373789135803!2d37.61842341593152!3d55.75163398055358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a5a738fa419%3A0x7c347d506f52311f!2z0JzQvtGB0LrQvtCy0YHQutC40Lkg0JrRgNC10LzQu9GM!5e0!3m2!1sru!2sru!4v1620000000000!5m2!1sru!2sru" 
+              width="100%" 
+              height="300" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <div class="order-container">
+          <button type="submit" class="order-button" id="orderButton">Заказать</button>
+          <div class="order-confirmation" id="orderConfirmation">
+            Ваш заказ успешно оформлен! Мы свяжемся с вами в ближайшее время.
+          </div>
+          <div class="order-error" id="orderError">
+            Произошла ошибка при отправке заказа. Пожалуйста, попробуйте еще раз.
+          </div>
+        </div>
+      </form>
+
+      <div class="order-summary">
+        <h3 class="order-summary-title" id="orderSummaryTitle">Ваш заказ</h3>
+        
+        <div class="order-items" id="orderItemsContainer">
+        </div>
+        
+        <div class="promo-section">
+          <div class="promo-input">
+            <input type="text" placeholder="Промокод" id="promoCode">
+            <button type="button" class="apply-promo" id="applyPromo">Применить</button>
+          </div>
+        </div>
+        
+        <div class="order-totals">
+          <div class="total-row">
+            <span id="itemsCount">Товары (0)</span>
+            <span id="subtotalPrice">0 ₽</span>
+          </div>
+          
+          <div class="total-row">
+            <span>Доставка</span>
+            <span id="deliveryPrice">500 ₽</span>
+          </div>
+          
+          <div class="total-row" id="discountRow" style="display: none;">
+            <span>Скидка</span>
+            <span style="color: #4CAF50;" id="discountAmount">-0 ₽</span>
+          </div>
+          
+          <div class="total-row final">
+            <span>Итого</span>
+            <span id="totalAmount">0 ₽</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      emailjs.init('CgQ30aDFUT2C7FsNs');
+    })();
+
+    const addAddressBtn = document.getElementById('addAddressBtn');
+    const newAddressForm = document.getElementById('newAddressForm');
+    const saveAddressBtn = document.getElementById('saveAddressBtn');
+    const cancelAddressBtn = document.getElementById('cancelAddressBtn');
+    const orderButton = document.getElementById('orderButton');
+    const orderConfirmation = document.getElementById('orderConfirmation');
+    const orderError = document.getElementById('orderError');
+    const orderForm = document.getElementById('orderForm');
+    const applyPromo = document.getElementById('applyPromo');
+    const promoCode = document.getElementById('promoCode');
+    const discountRow = document.getElementById('discountRow');
+    const totalAmount = document.getElementById('totalAmount');
+    const orderItemsContainer = document.getElementById('orderItemsContainer');
+    const orderSummaryTitle = document.getElementById('orderSummaryTitle');
+    const itemsCount = document.getElementById('itemsCount');
+    const subtotalPrice = document.getElementById('subtotalPrice');
+    const deliveryPrice = document.getElementById('deliveryPrice');
+    
+    let addressOptions = document.querySelectorAll('.address-option');
+    
+
+    const promoCodes = {
+      'WELCOME10': 0.1,   
+      'TEA25': 0.25,      
+      'MAGIC50': 0.5      
+    };
+    
+    let currentDiscount = 0;
+    let cartItems = [];
+    let subtotal = 0;
+    const deliveryCost = 500;
+
+    function getCartFromStorage() {
+      const cart = localStorage.getItem('magicTeaCart');
+      return cart ? JSON.parse(cart) : [];
+    }
+
+    function updateOrderDisplay() {
+      cartItems = getCartFromStorage();
+      orderItemsContainer.innerHTML = '';
+      
+      if (cartItems.length === 0) {
+        orderSummaryTitle.textContent = 'Корзина пуста';
+        orderButton.disabled = true;
+        itemsCount.textContent = 'Товары (0)';
+        subtotalPrice.textContent = '0 ₽';
+        totalAmount.textContent = '0 ₽';
+        return;
+      }
+
+      orderButton.disabled = false;
+
+      subtotal = cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+      const totalItems = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+      orderSummaryTitle.textContent = `Ваш заказ (${totalItems})`;
+      itemsCount.textContent = `Товары (${totalItems})`;
+      subtotalPrice.textContent = `${subtotal.toLocaleString()} ₽`;
+
+      cartItems.forEach(item => {
+        const orderItem = document.createElement('div');
+        orderItem.className = 'order-item';
+        orderItem.innerHTML = `
+          <div class="item-info">
+            <div class="item-name">${item.name}</div>
+            <div class="item-details">${item.weight} × ${item.quantity} шт</div>
+          </div>
+          <div class="item-price">${(item.price * item.quantity).toLocaleString()} ₽</div>
+        `;
+        orderItemsContainer.appendChild(orderItem);
+      });
+
+      updateTotalAmount();
+    }
+
+    function updateTotalAmount() {
+      const discountAmount = Math.floor(subtotal * currentDiscount);
+      const finalAmount = subtotal + deliveryCost - discountAmount;
+      
+      if (currentDiscount > 0) {
+        discountRow.style.display = 'flex';
+        discountRow.querySelector('#discountAmount').textContent = `-${discountAmount.toLocaleString()} ₽`;
+      } else {
+        discountRow.style.display = 'none';
+      }
+      
+      totalAmount.textContent = `${finalAmount.toLocaleString()} ₽`;
+    }
+
+    addressOptions.forEach(option => {
+      option.addEventListener('click', function() {
+        addressOptions.forEach(opt => opt.classList.remove('selected'));
+        this.classList.add('selected');
+        const radio = this.querySelector('input[type="radio"]');
+        radio.checked = true;
+      });
+    });
+    
+    addAddressBtn.addEventListener('click', function() {
+      newAddressForm.classList.add('active');
+    });
+    
+    cancelAddressBtn.addEventListener('click', function() {
+      newAddressForm.classList.remove('active');
+      clearNewAddressForm();
+    });
+    
+    saveAddressBtn.addEventListener('click', function() {
+      const city = document.getElementById('new-city').value;
+      const street = document.getElementById('new-street').value;
+      const house = document.getElementById('new-house').value;
+      const apartment = document.getElementById('new-apartment').value;
+      const comment = document.getElementById('new-comment').value;
+      
+      if (!city || !street || !house) {
+        alert('Пожалуйста, заполните город, улицу и номер дома');
+        return;
+      }
+      
+      const newAddressOption = document.createElement('div');
+      newAddressOption.className = 'address-option selected';
+      
+      const addressId = 'address-' + Date.now();
+      const addressText = `${street}, д. ${house}${apartment ? ', кв. ' + apartment : ''}`;
+      const addressValue = `${addressText} (${city}${comment ? ' - ' + comment : ''})`;
+      
+      newAddressOption.innerHTML = `
+        <input type="radio" id="${addressId}" name="address" value="${addressValue}" checked class="address-radio">
+        <label for="${addressId}" class="address-label">
+          <span class="address-text">${addressText}</span>
+          <span class="address-type">${city}${comment ? ' • ' + comment : ''}</span>
+        </label>
+      `;
+      
+      newAddressOption.addEventListener('click', function() {
+        addressOptions.forEach(opt => opt.classList.remove('selected'));
+        this.classList.add('selected');
+        const radio = this.querySelector('input[type="radio"]');
+        radio.checked = true;
+      });
+      
+      const addressOptionsContainer = document.querySelector('.address-options');
+      addressOptionsContainer.appendChild(newAddressOption);
+      
+      newAddressForm.classList.remove('active');
+      clearNewAddressForm();
+      
+      addressOptions = document.querySelectorAll('.address-option');
+    });
+    
+    function clearNewAddressForm() {
+      document.getElementById('new-city').value = '';
+      document.getElementById('new-street').value = '';
+      document.getElementById('new-house').value = '';
+      document.getElementById('new-apartment').value = '';
+      document.getElementById('new-comment').value = '';
+    }
+    
+    applyPromo.addEventListener('click', function() {
+      const code = promoCode.value.trim().toUpperCase();
+      
+      if (promoCodes[code]) {
+        currentDiscount = promoCodes[code];
+        updateTotalAmount();
+        alert(`Промокод применен! Скидка ${currentDiscount * 100}%`);
+      } else {
+        alert('Неверный промокод');
+      }
+    });
+    
+    function sendOrder() {
+      const fullName = document.getElementById('full-name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const selectedAddress = document.querySelector('input[name="address"]:checked');
+      const paymentMethod = document.querySelector('input[name="payment"]:checked');
+      
+      if (!fullName || !email || !phone || !selectedAddress) {
+        alert('Пожалуйста, заполните все обязательные поля');
+        return false;
+      }
+      
+      if (cartItems.length === 0) {
+        alert('Ваша корзина пуста. Добавьте товары перед оформлением заказа.');
+        return false;
+      }
+      
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert('Пожалуйста, введите корректный адрес электронной почты');
+        return false;
+      }
+      
+      const discountAmount = Math.floor(subtotal * currentDiscount);
+      const finalAmount = subtotal + deliveryCost - discountAmount;
+      
+      const templateParams = {
+        from_name: fullName,
+        email: email,
+        phone: phone,
+        address: selectedAddress.value,
+        payment: paymentMethod.value,
+        order_date: new Date().toLocaleDateString('ru-RU'),
+        order_total: `${finalAmount.toLocaleString()} ₽`,
+        discount: currentDiscount > 0 ? `Скидка ${currentDiscount * 100}%` : 'Без скидки',
+        items_count: cartItems.reduce((total, item) => total + item.quantity, 0),
+        order_items: cartItems.map(item => 
+          `${item.name} - ${item.weight} × ${item.quantity} = ${(item.price * item.quantity).toLocaleString()} ₽`
+        ).join('\n')
+      };
+
+      emailjs.send('service_9ze27re', 'template_p5m1lxf', templateParams)
+        .then(function(response) {
+          console.log('SUCCESS!', response.status, response.text);
+          orderConfirmation.style.display = 'block';
+          orderError.style.display = 'none';
+          
+          localStorage.removeItem('magicTeaCart');
+          
+          setTimeout(() => {
+            orderConfirmation.style.display = 'none';
+            window.location.href = 'index.html';
+          }, 5000);
+
+          orderForm.reset();
+          currentDiscount = 0;
+          discountRow.style.display = 'none';
+          promoCode.value = '';
+        }, function(error) {
+          console.log('FAILED...', error);
+          orderError.style.display = 'block';
+          orderConfirmation.style.display = 'none';
+
+          setTimeout(() => {
+            orderError.style.display = 'none';
+          }, 5000);
+        });
+      
+      return false;
+    }
+    
+    orderForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      sendOrder();
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      updateOrderDisplay();
+    });
+  </script>
+</body>
+</html>

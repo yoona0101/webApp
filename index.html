@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Tea - Магазин элитного чая</title>
+    <meta name="description" content="Magic Tea - магазин элитного чая. Широкий выбор черного, зеленого и травяного чая с доставкой.">
+    <meta name="keywords" content="чай, элитный чай, магазин чая, заваривание чая">
+    <link href="https://fonts.googleapis.com/css?family=Inknut+Antiqua&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Alegreya&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Andada+Pro&display=swap" rel="stylesheet">
+    <link href="./css/main.css" rel="stylesheet">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="cart-notification" id="cartNotification">
+            Товар добавлен в корзину!
+        </div>
+
+        <div class="product-modal" id="productModal">
+            <div class="product-modal__content">
+                <button class="product-modal__close" id="modalClose">&times;</button>
+                <div class="product-modal__body" id="modalBody">
+                </div>
+            </div>
+        </div>
+
+        <header class="header">
+            <div class="header__logo">Magic Tea</div>
+            <nav class="header__nav">
+                <a href="index.html" class="nav__link active">Главная</a>
+                <a href="catalogBlackTea.html" class="nav__link">Каталог</a>
+                <a href="Basket.html" class="nav__link">Корзина</a>
+                <a href="About.html" class="nav__link">О нас</a>
+            </nav>
+        </header>
+
+        <section class="hero-banner">
+            <div class="hero-banner__content">
+                <h1 class="hero-banner__title">Magic Tea Shop</h1>
+                <p class="hero-banner__subtitle">волшебное место для истинных ценителей чая</p>
+            </div>
+            <div class="hero-banner__image"></div>
+        </section>
+
+        <section class="bestsellers">
+            <h2 class="section-title">
+                <span class="section-title__decorator"></span>
+                Хит продаж
+            </h2>
+            
+            <div class="products-grid">
+                <article class="product-card" data-product="citrus-tea">
+                    <div class="product-card__image product-card__image--citrus"></div>
+                    <h3 class="product-card__title">Цитрусовый чай</h3>
+                    <div class="product-card__price">100 р/г</div>
+                    <button class="product-card__add-btn">+</button>
+                    <p class="product-card__description">
+                       Этот чай сочетает в себе яркие ноты лимона, апельсина и грейпфрута, создавая освежающий и бодрящий напиток. 
+                        Он словно магический эликсир, который поднимет вам...
+                    </p>
+                </article>
+
+                <article class="product-card" data-product="black-tea">
+                    <div class="product-card__image product-card__image--black"></div>
+                    <h3 class="product-card__title">Черный чай</h3>
+                    <div class="product-card__price">100 р/г</div>
+                    <button class="product-card__add-btn">+</button>
+                    <p class="product-card__description">
+                        Наш черный чай — это истинное искусство, созданное из отборных листьев, собранных в лучших чайных плантациях. 
+                        Его глубокий, насыщенный вкус обволакивает ваши чувства...
+                    </p>
+                </article>
+
+                <article class="product-card" data-product="mint-tea">
+                    <div class="product-card__image product-card__image--mint"></div>
+                    <h3 class="product-card__title">Мятный чай</h3>
+                    <div class="product-card__price">100 р/г</div>
+                    <button class="product-card__add-btn">+</button>
+                    <p class="product-card__description">
+                        Мятный чай от Magic Tea — это волшебное сочетание свежести и аромата, способное мгновенно освежить и поднять настроение. 
+                        Каждая чашка этого чая наполнена яркими нотами мяты...
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about">
+            <h2 class="section-title">
+                <span class="section-title__decorator"></span>
+                О нас
+            </h2>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature__icon feature__icon--teapot"></div>
+                    <p class="feature__text">
+                        Мы собрали для вас самые редкие и экзотические сорта, а также классические любимцы, 
+                        которые подарят вам волшебные моменты наслаждения в каждой чашке.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature__icon feature__icon--leaf"></div>
+                    <p class="feature__text">
+                        В нашем интернет-магазине вы найдете детальные описания и рекомендации по завариванию, 
+                        чтобы каждый мог открыть для себя магию чаепития и найти свой идеальный напиток.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature__icon feature__icon--delivery"></div>
+                    <p class="feature__text">
+                        Magic Tea заботится о своих клиентах, предлагая удобную и быструю доставку прямо к вашей двери.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="articles">
+            <h2 class="section-title">
+                <span class="section-title__decorator"></span>
+                Полезные статьи
+            </h2>
+            
+            <div class="articles-grid">
+                <article class="article-card">
+                   <a class="nav__link" href="https://www.chay.info/articles/chaynye_tseremonii.html">
+                       <div class="article-card__image article-card__image--ceremony"></div>
+                       <h3 class="article-card__title">Чайные церемонии</h3>
+                       <p class="article-card__excerpt">
+                           Наверняка многие из вас слышали о чайных церемониях стран Востока. 
+                           Они загадочны, медитативны и удивительны в своей неспешности.
+                       </p>
+                   </a>
+                </article>
+
+                <article class="article-card">
+                    <a class="nav__link" href="https://www.chay.info/articles/pravila_zavarivaniya_chaya_.html">
+                        <div class="article-card__image article-card__image--brewing"></div>
+                        <h3 class="article-card__title">Заваривание чая</h3>
+                        <p class="article-card__excerpt">
+                            Разные сорта чая требуют разных способов заваривания. Звучит очевидно, 
+                            но знали бы вы, сколько разочарований случается, когда нежный зеленый чай заваривают кипятком!
+                        </p>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer__content">
+                <div class="footer__contacts">
+                    <div class="contact-item">
+                        <h4 class="contact-item__title">Электронный адрес почты</h4>
+                        <a href="mailto:magic.tea@mail.ru" class="contact-item__value">magic.tea@mail.ru</a>
+                    </div>
+                    
+                    <div class="footer__logo">
+                        <div class="logo-circle">Magic Tea</div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <h4 class="contact-item__title">Номер телефона</h4>
+                        <a href="tel:01010101" class="contact-item__value">0101-0101</a>
+                    </div>
+                </div>
+
+                <div class="footer__map">
+                    <iframe 
+                        src="https://yandex.ru/map-widget/v1/?um=constructor%3A1234567890abcdef&amp;source=constructor" 
+                        width="100%" 
+                        height="100%" 
+                        frameborder="0"
+                        style="border:0;"
+                        allowfullscreen
+                        aria-label="Карта расположения Magic Tea">
+                    </iframe>
+                </div>
+                
+                <div class="copyright">
+                    &copy; 2023 Magic Tea. Все права защищены.
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        const products = {
+            'citrus-tea': {
+                id: 'citrus-tea',
+                name: 'Цитрусовый чай',
+                price: 100,
+                weight: '100 гр',
+                image: 'citrus',
+                description: 'Этот чай сочетает в себе яркие ноты лимона, апельсина и грейпфрута, создавая освежающий и бодрящий напиток. Он словно магический эликсир, который поднимет вам настроение и наполнит энергией на весь день.',
+                details: [
+                    'Сочетание цедры лимона, апельсина и грейпфрута',
+                    'Освежающий и бодрящий эффект',
+                    'Идеален для утреннего пробуждения',
+                    'Содержит натуральные эфирные масла цитрусовых'
+                ]
+            },
+            'black-tea': {
+                id: 'black-tea',
+                name: 'Черный чай',
+                price: 100,
+                weight: '100 гр',
+                image: 'black',
+                description: 'Наш черный чай — это истинное искусство, созданное из отборных листьев, собранных в лучших чайных плантациях. Его глубокий, насыщенный вкус обволакивает ваши чувства, а аромат напоминает о традициях английского чаепития.',
+                details: [
+                    'Высококачественные листья черного чая',
+                    'Насыщенный терпкий вкус',
+                    'Традиционная английская рецептура',
+                    'Идеален с молоком или лимоном'
+                ]
+            },
+            'mint-tea': {
+                id: 'mint-tea',
+                name: 'Мятный чай',
+                price: 100,
+                weight: '100 гр',
+                image: 'mint',
+                description: 'Мятный чай от Magic Tea — это волшебное сочетание свежести и аромата, способное мгновенно освежить и поднять настроение. Каждая чашка этого чая наполнена яркими нотами мяты, которые дарят ощущение прохлады и бодрости.',
+                details: [
+                    'Высококачественный зеленый чай',
+                    'Натуральные листья мяты',
+                    'Освежающий и бодрящий эффект',
+                    'Способствует улучшению пищеварения'
+                ]
+            }
+        };
+
+        class Cart {
+            constructor() {
+                this.items = this.getCartFromStorage();
+            }
+
+            getCartFromStorage() {
+                const cart = localStorage.getItem('magicTeaCart');
+                return cart ? JSON.parse(cart) : [];
+            }
+
+            saveCartToStorage() {
+                localStorage.setItem('magicTeaCart', JSON.stringify(this.items));
+            }
+
+            addItem(product) {
+                const existingItem = this.items.find(item => item.id === product.id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    this.items.push({
+                        ...product,
+                        quantity: 1
+                    });
+                }
+                
+                this.saveCartToStorage();
+                this.showNotification(product.name);
+            }
+
+            showNotification(productName) {
+                const notification = document.getElementById('cartNotification');
+                notification.textContent = `${productName} добавлен в корзину!`;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+
+            getTotalItems() {
+                return this.items.reduce((total, item) => total + item.quantity, 0);
+            }
+        }
+
+        const cart = new Cart();
+
+        function addToCart(productId) {
+            const product = products[productId];
+            if (product) {
+                cart.addItem(product);
+
+                const button = event.target;
+                const originalText = button.textContent;
+                const originalColor = button.style.backgroundColor;
+                
+                button.textContent = '✓';
+                button.style.backgroundColor = '#4CAF50';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.backgroundColor = originalColor;
+                }, 1000);
+            }
+        }
+
+        function openProductModal(productId) {
+            const product = products[productId];
+            if (!product) return;
+            
+            const modal = document.getElementById('productModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalBody.innerHTML = `
+                <div class="product-modal__image product-card__image--${product.image}"></div>
+                <h2 class="product-modal__title">${product.name}</h2>
+                <div class="product-modal__price">${product.price} р/г</div>
+                <p class="product-modal__description">${product.description}</p>
+                <div class="product-modal__details">
+                    <h3 class="product-modal__details-title">Особенности:</h3>
+                    <ul class="product-modal__details-list">
+                        ${product.details.map(detail => `<li class="product-modal__details-item">${detail}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="product-modal__actions">
+                    <button class="product-modal__add-btn" onclick="addToCart('${product.id}')">Добавить в корзину</button>
+                    <button class="product-modal__close-btn" id="modalCloseBtn">Закрыть</button>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            
+            document.getElementById('modalCloseBtn').addEventListener('click', closeProductModal);
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const productCards = document.querySelectorAll('.product-card');
+            
+            productCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (!e.target.classList.contains('product-card__add-btn')) {
+                        const productId = this.getAttribute('data-product');
+                        openProductModal(productId);
+                    }
+                });
+            });
+            
+            const addButtons = document.querySelectorAll('.product-card__add-btn');
+            
+            addButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation(); 
+                    const productCard = this.closest('.product-card');
+                    const productId = productCard.getAttribute('data-product');
+                    addToCart(productId);
+                });
+            });
+
+            document.getElementById('modalClose').addEventListener('click', closeProductModal);
+
+            document.getElementById('productModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeProductModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

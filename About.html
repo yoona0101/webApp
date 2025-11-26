@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Tea - О нас</title>
+  <link href="https://fonts.googleapis.com/css?family=Inknut+Antiqua&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Alegreya&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-size: 16px;
+      font-family: 'Alegreya', serif;
+      color: #392702;
+      background: #FFFEFD;
+      line-height: 1.6;
+    }
+
+    .about-page {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .header {
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 30px;
+    }
+
+    .logo {
+      font-family: 'Inknut Antiqua', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: #392702;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 40px;
+    }
+
+    .nav-link {
+      font-size: 20px;
+      font-weight: 400;
+      text-decoration: none;
+      color: #392702;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #E2CF96;
+    }
+
+    .nav-link.active {
+      color: #E2CF96;
+      position: relative;
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #E2CF96;
+    }
+
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    .page-header {
+      margin: 60px 0 40px;
+    }
+
+    .page-title {
+      font-size: 48px;
+      font-weight: 400;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .page-title::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 5px;
+      height: 60px;
+      background-color: #E2CF96;
+    }
+
+    .about-section {
+      margin: 40px 0 80px;
+    }
+
+    .about-content {
+      background: rgba(255, 250, 237, 0.3);
+      border-radius: 30px;
+      padding: 60px;
+      text-align: center;
+    }
+
+    .about-text {
+      font-size: 20px;
+      text-align: left;
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .mission-section {
+      margin: 80px 0;
+      text-align: center;
+    }
+
+    .mission-title {
+      font-size: 36px;
+      margin-bottom: 40px;
+      color: #392702;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .mission-item {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .mission-item h3 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #392702;
+    }
+
+    .mission-item p {
+      font-size: 16px;
+      color: #5a4a30;
+      line-height: 1.6;
+    }
+
+    .contact-section {
+      margin: 80px 0;
+      text-align: center;
+    }
+
+    .contact-title {
+      font-size: 36px;
+      margin-bottom: 40px;
+      color: #392702;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .contact-item {
+      background: rgba(242, 237, 232, 0.5);
+      border-radius: 15px;
+      padding: 30px 20px;
+    }
+
+    .contact-item h3 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #5a4a30;
+    }
+
+    .contact-item p {
+      font-size: 18px;
+      color: #392702;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .main-nav {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-link {
+        font-size: 18px;
+      }
+
+      .page-title {
+        font-size: 36px;
+        text-align: center;
+        padding-left: 0;
+      }
+
+      .page-title::before {
+        display: none;
+      }
+
+      .about-content {
+        padding: 40px 20px;
+      }
+
+      .about-text {
+        font-size: 18px;
+      }
+
+      .mission-title,
+      .contact-title {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .mission-grid,
+      .contact-info {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="about-page">
+    <header class="header">
+      <h1 class="logo">Magic Tea</h1>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="catalogBlackTea.html" class="nav-link">Каталог</a>
+        <a href="Basket.html" class="nav-link">Корзина</a>
+        <a href="About.html" class="nav-link active">О нас</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <section class="page-header">
+        <h2 class="page-title">О нас</h2>
+      </section>
+
+      <section class="about-section">
+        <div class="about-content">
+          <p class="about-text">
+            Magic Tea — это уникальный онлайн-магазин, специализирующийся на продаже высококачественных сортов чая со всего мира. Наша цель — предоставить любителям чая возможность открыть для себя новые вкусы и ароматы, а также насладиться всеми преимуществами этого удивительного напитка.
+            <br><br>
+            Мы тщательно отбираем каждый сорт чая, сотрудничая только с проверенными поставщиками и плантациями. Наша коллекция включает в себя как классические сорта, так и эксклюзивные смеси, созданные специально для истинных ценителей чая.
+          </p>
+        </div>
+      </section>
+
+      <section class="mission-section">
+        <h2 class="mission-title">Наша миссия</h2>
+        <div class="mission-grid">
+          <div class="mission-item">
+            <h3>Качество</h3>
+            <p>Мы гарантируем высочайшее качество каждого сорта чая в нашем ассортименте</p>
+          </div>
+          <div class="mission-item">
+            <h3>Разнообразие</h3>
+            <p>Широкий выбор чаев из разных уголков мира для настоящих ценителей</p>
+          </div>
+          <div class="mission-item">
+            <h3>Экспертиза</h3>
+            <p>Профессиональные консультации и рекомендации по выбору и завариванию</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section">
+        <h2 class="contact-title">Свяжитесь с нами</h2>
+        <div class="contact-info">
+          <div class="contact-item">
+            <h3>Телефон</h3>
+            <p>0101-0101</p>
+          </div>
+          <div class="contact-item">
+            <h3>Email</h3>
+            <p>magic.tea@mail.ru</p>
+          </div>
+          <div class="contact-item">
+            <h3>Адрес</h3>
+            <p>г. Москва, ул. Чайная, 15</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
